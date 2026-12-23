@@ -13,6 +13,7 @@ rust = "1.99.1"
 shellcheck = "0.11.0"
 hunk = "0.24.1"
 herdr = "0.9.5"
+lazydocker = "0.25.2"
 
 "npm:ccusage" = "20.0.44"
 "npm:agent-browser" = "0.39.4"
