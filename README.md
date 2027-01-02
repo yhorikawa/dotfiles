@@ -10,7 +10,6 @@
 
 - 設定ファイルの自動シンボリックリンク作成
 - Homebrewを使用したパッケージ管理
-- VS Code拡張機能の自動インストール
 - シェルスクリプトの品質チェック機能
 - XDG準拠のディレクトリ構成
 
@@ -43,32 +42,47 @@ mise dot status   # 状態の確認
 mise dot apply    # 適用
 ```
 
-### 手動インストール依存関係
+### Homebrewパッケージ
 
-macOSでは[Homebrew](https://brew.sh/)を使用して以下をインストールしてください:
+`[bootstrap.packages]`で定義し、`mise bootstrap`でインストールします。PCごとの違いはファイルで分けています。
+
+| ファイル | 対象 | Git管理 |
+| --- | --- | --- |
+| `mise.toml` | すべてのPC | する |
+| `mise.private.toml` | `private`環境のPC | する |
+| `mise.local.toml` | そのPCだけ | しない |
+
+`private`環境のPCでは、初回だけ`-E private`と`--save-env`を付けます。以降は指定しなくても`mise.private.toml`が読み込まれます。
 
 ```bash
-# 基本ツール
-brew install sheldon starship mise
+mise -E private bootstrap --save-env \
+  --from https://github.com/yhorikawa/dotfiles.git \
+  --from-dir ~/dotfiles
+```
 
-# フォント
-brew tap homebrew/cask-fonts
-brew install font-udev-gothic-nf font-jetbrains-mono
+PC固有のパッケージがある場合は、基本インストールのコマンドに`--skip packages`を付けて実行します。そのあと`~/dotfiles/mise.local.toml`を作成し、リポジトリ内で`mise bootstrap`を実行します。
 
-# ターミナル
-brew install --cask wezterm
+```toml
+[bootstrap.packages]
+"brew-cask:firefox" = "latest"
+"brew-cask:raycast" = { skip = true }   # 共通のパッケージを除外する
+```
 
-# すべての依存関係をインストール
-brew bundle
+パッケージの確認と追加:
+
+```bash
+mise bootstrap packages status
+mise bootstrap packages use brew-cask:firefox              # 共通
+mise bootstrap packages use -e private brew-cask:firefox   # private環境
 ```
 
 ## プロジェクト構造
 
 ```txt
 dotfiles/
-├── Brewfile                # Homebrewパッケージ一覧
 ├── Makefile                # 開発用タスク
-├── mise.toml               # dotfilesのリンク定義と開発ツール
+├── mise.toml               # dotfilesのリンク定義、開発ツール、共通のHomebrewパッケージ
+├── mise.private.toml       # private環境のHomebrewパッケージ
 ├── mise.lock               # miseのバージョン固定
 ├── scripts/
 │   └── completion.zsh      # Zsh補完の生成
@@ -152,7 +166,7 @@ VS Codeの設定ファイル(`settings.json`)に以下を追加することで�
 ## 含まれる設定
 
 - **シェル**: Zsh/Bash設定とプラグイン
-- **エディタ**: VS Code設定と拡張機能
+- **エディタ**: Helix、Vim設定
 - **ターミナル**: WeZterm設定
 - **Git**: グローバル設定
 - **開発ツール**: mise、sheldon、starshipの設定
