@@ -18,6 +18,7 @@ XDG_DIRS=(
 	"cache:${HOME_DIR}/.cache/zsh"
 	"state:${HOME_DIR}/.local/state/zsh"
 	"data:${HOME_DIR}/.local/share/zsh"
+	"state:${HOME_DIR}/.local/state/vim"
 	"completions:${HOME_DIR}/.local/share/zsh/completions"
 )
 
