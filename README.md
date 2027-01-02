@@ -58,6 +58,7 @@ dotfiles/
 ├── Brewfile                # Homebrewパッケージ一覧
 ├── Makefile                # 開発用タスク
 ├── mise.toml               # mise設定
+├── mise.lock               # miseのバージョン固定
 ├── scripts/
 │   ├── installs/           # インストールスクリプト群
 │   │   ├── 01_xdg.sh       # XDGディレクトリ作成
@@ -88,6 +89,22 @@ make lint-github-actions
 # 全てのリント実行
 make lint-all
 ```
+
+### ツールの更新
+
+miseで管理するツールは`latest`で指定し、実際に使うバージョンは`mise.lock`で固定しています。公開から7日未満のバージョンは対象外です。
+
+```bash
+# リポジトリ内で実行
+mise lock --bump && mise lock --global --bump
+
+# provenanceの消失とbackendの変化がないか確認
+git diff -- mise.lock .config/mise/mise.lock
+
+mise install
+```
+
+確認後、`mise.lock`と`.config/mise/mise.lock`をコミットします。GitHub ActionsはRenovateが更新します。
 
 ### 使用ツール
 
