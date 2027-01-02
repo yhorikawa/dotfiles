@@ -331,6 +331,7 @@
   "preferredNotifChannel": "terminal_bell",
   "sandbox": {
     "autoAllowBashIfSandboxed": true,
+    "enableWeakerNetworkIsolation": true,
     "enabled": true,
     "excludedCommands": [
       "docker:*",
