@@ -94,6 +94,10 @@ make lint-all
 
 miseで管理するツールは`latest`で指定し、実際に使うバージョンは`mise.lock`で固定しています。公開から7日未満のバージョンは対象外です。
 
+GitHub Actionsとmiseのツールは、RenovateがPRで更新します。miseのPRは、マージ前に`mise.lock`の差分でprovenanceの消失とbackendの変化がないか確認し、マージ後に`mise install`を実行します。
+
+手動で更新する場合は以下を実行します。
+
 ```bash
 # リポジトリ内で実行
 mise lock --bump && mise lock --global --bump
@@ -104,7 +108,7 @@ git diff -- mise.lock .config/mise/mise.lock
 mise install
 ```
 
-確認後、`mise.lock`と`.config/mise/mise.lock`をコミットします。GitHub ActionsはRenovateが更新します。
+確認後、`mise.lock`と`.config/mise/mise.lock`をコミットします。
 
 ### 使用ツール
 
