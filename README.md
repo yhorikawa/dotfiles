@@ -141,28 +141,6 @@ mise install
 - **sheldon**: Zshプラグイン管理
 - **starship**: プロンプトカスタマイズ
 
-## VS Code Dev Container
-
-VS Codeの設定ファイル(`settings.json`)に以下を追加することで、Dev Containerでも同じ環境を再現できます:
-
-```json
-{
-  "dev.containers.defaultFeatures": {
-    "ghcr.io/devcontainers-extra/features/gh-release:1": {
-      "binaryNames": "sheldon",
-      "repo": "rossmacarthur/sheldon",
-      "version": "latest"
-    },
-    "ghcr.io/devcontainers-extra/features/starship:1": {},
-    "ghcr.io/devcontainers/features/common-utils:2": {
-      "configureZshAsDefaultShell": true,
-      "installZsh": true,
-      "upgradePackages": true
-    }
-  }
-}
-```
-
 ## 含まれる設定
 
 - **シェル**: Zsh/Bash設定とプラグイン
