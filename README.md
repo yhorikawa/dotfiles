@@ -18,18 +18,30 @@
 
 ### 基本インストール
 
+先に[mise](https://mise.jdx.dev/)をインストールしてから実行します。リポジトリのclone、ディレクトリとリンクの作成、ツールのインストールまで行います。
+
 ```bash
-bash install.sh
+mise bootstrap \
+  --from https://github.com/yhorikawa/dotfiles.git \
+  --from-dir ~/dotfiles
+mise trust ~/dotfiles/mise.toml
 ```
 
-### インストール内容
+リンク先に実ファイルがある場合は、何も置き換えずにエラーで停止します。リポジトリ側の内容で置き換える場合は`--force-dotfiles`を付けます。元のファイルは`~/.local/state/mise/dotfiles-backups/`に退避されます。
 
-インストールスクリプトは以下の順序で実行されます:
+### dotfilesの管理
 
-1. `01_xdg.sh` - XDG準拠のディレクトリ作成
-2. `02_symlinks.sh` - 設定ファイルのシンボリックリンク作成
-3. `03_claude.sh` - Claude設定のハードリンク作成
-4. `04_gemini.sh` - Gemini設定のハードリンク作成
+`mise.toml`で定義しています。
+
+- `[dotfiles]`: リンクするファイル。`.config/`と`.local/`は、Gitのindexにあるファイルを1つずつリンクする
+- `[bootstrap.directories]`: 作成するディレクトリ
+
+`.config/`や`.local/`にファイルを追加したら、`git add`してから適用します。
+
+```bash
+mise dot status   # 状態の確認
+mise dot apply    # 適用
+```
 
 ### 手動インストール依存関係
 
@@ -54,19 +66,14 @@ brew bundle
 
 ```txt
 dotfiles/
-├── install.sh              # メインインストールスクリプト
 ├── Brewfile                # Homebrewパッケージ一覧
 ├── Makefile                # 開発用タスク
-├── mise.toml               # mise設定
+├── mise.toml               # dotfilesのリンク定義と開発ツール
 ├── mise.lock               # miseのバージョン固定
 ├── scripts/
-│   ├── installs/           # インストールスクリプト群
-│   │   ├── 01_xdg.sh       # XDGディレクトリ作成
-│   │   ├── 02_symlinks.sh  # シンボリックリンク作成
-│   │   ├── 03_claude.sh    # Claude設定
-│   │   └── 04_gemini.sh    # Gemini設定
-│   └── install_utils.sh    # 共通ユーティリティ
-├── .config/                # 各種設定ファイル
+│   └── completion.zsh      # Zsh補完の生成
+├── .config/                # 各種設定ファイル (~/.configにリンク)
+├── .local/                 # 自作コマンド (~/.localにリンク)
 ├── zsh/                    # Zsh設定
 ├── bash/                   # Bash設定
 └── aliases/                # エイリアス設定
