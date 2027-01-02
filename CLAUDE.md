@@ -55,9 +55,11 @@ make lint-all              # 全てのリント実行
 - `.config/mise/config.toml`: グローバルに使う開発ツールの管理
 - `mise.lock`, `.config/mise/mise.lock`: 実際に使うバージョン、URL、チェックサムの記録。ツールを追加・変更したら`mise lock`と`mise lock --global`をリポジトリ内で実行する
 - `Brewfile`: Homebrewパッケージの管理
-- `renovate.json`: GitHub Actionsのみ更新する。miseのツールは対象外
+- `renovate.json`: GitHub Actionsとmiseのツールを更新する。miseは`mise.lock`のみ書き換わる
 
-miseのツールは`latest`で指定し、以下の手順で手動更新します:
+miseのツールは`latest`で指定し、RenovateのPRで更新します。マージ前に`mise.lock`の差分でprovenanceの消失とbackendの変化がないか確認し、マージ後に`mise install`を実行します。
+
+手動で更新する場合:
 
 ```bash
 mise lock --bump && mise lock --global --bump
