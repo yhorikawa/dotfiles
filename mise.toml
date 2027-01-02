@@ -3,3 +3,15 @@ actionlint = "latest"
 ghalint = "latest"
 shellcheck = "latest"
 shfmt = "latest"
+
+[dotfiles]
+"~/.config" = { source = ".config", mode = "symlink-each", manifest = "git" }
+"~/.local" = { source = ".local", mode = "symlink-each", manifest = "git" }
+"~/.zshenv" = { source = ".zshenv", mode = "symlink" }
+"~/.bashrc" = { source = "bash/.bashrc", mode = "symlink" }
+
+[bootstrap.directories]
+"~/.cache/zsh" = {}
+"~/.local/share/zsh/completions" = {}
+"~/.local/state/vim" = {}
+"~/.local/state/zsh" = {}

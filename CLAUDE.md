@@ -16,28 +16,27 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### 主要なディレクトリ構成
 
-- `install.sh`: メインインストールスクリプト
-- `scripts/installs/`: 各種インストールスクリプト (番号順で実行)
-- `.config/`: 各種設定ファイル
+- `mise.toml`: dotfilesのリンク定義と開発ツール
+- `.config/`, `.local/`: `~/.config`, `~/.local`にリンクするファイル
 - `zsh/`, `bash/`: シェル関連設定
 - `Brewfile`: Homebrewでインストールするパッケージ一覧
 
-### インストールスクリプトの構造
+### dotfilesの管理
 
-インストールスクリプトは以下の順序で実行されます:
+`mise.toml`で定義し、miseで適用します。
 
-1. `01_xdg.sh`: XDG準拠のディレクトリ作成
-2. `02_symlinks.sh`: カスタムシンボリックリンク作成 (パスの対応が異なるもの)
-3. `03_config.sh`: `.config/`配下のファイルを自動探索してシンボリックリンク作成
-
-各スクリプトは`install()`関数を実装し、共通ユーティリティを`scripts/install_utils.sh`から読み込みます。
+- `[dotfiles]`: リンクするファイル。`.config/`と`.local/`は`manifest = "git"`のため、Gitのindexにあるファイルだけがリンクされる。ファイルを追加したら`git add`してから`mise dot apply`を実行する
+- `[bootstrap.directories]`: 作成するディレクトリ
 
 ## 開発コマンド
 
 ### セットアップ
 
 ```bash
-bash install.sh
+mise bootstrap \
+  --from https://github.com/yhorikawa/dotfiles.git \
+  --from-dir ~/dotfiles
+mise trust ~/dotfiles/mise.toml
 ```
 
 ### シェルスクリプトの品質チェック
@@ -51,7 +50,7 @@ make lint-all              # 全てのリント実行
 
 ### 依存関係管理
 
-- `mise.toml`: shellcheck、shfmt、actionlint、ghalintの管理
+- `mise.toml`: shellcheck、shfmt、actionlint、ghalintとdotfilesの管理
 - `.config/mise/config.toml`: グローバルに使う開発ツールの管理
 - `mise.lock`, `.config/mise/mise.lock`: 実際に使うバージョン、URL、チェックサムの記録。ツールを追加・変更したら`mise lock`と`mise lock --global`をリポジトリ内で実行する
 - `Brewfile`: Homebrewパッケージの管理
@@ -76,12 +75,11 @@ mise install
 
 ### GitHub Actions
 
-- `.github/workflows/ci.yml`: 自動的にlint/formatチェックと動作保証テストを実行
+- `.github/workflows/ci.yml`: 自動的にlint/formatチェックを実行
   - Push・Pull Request時に自動実行
   - shellcheckによるシェルスクリプトのリント
   - actionlint・ghalintによるGitHub Actionsワークフローのリント
   - shfmtによるフォーマットチェック
-  - インストールスクリプトの構文チェック
 
 ## 使用ツール
 
