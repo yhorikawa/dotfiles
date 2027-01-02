@@ -20,6 +20,7 @@ set backspace=indent,eol,start
 set noswapfile
 set nobackup
 set noundofile
+set viminfofile=~/.local/state/vim/viminfo
 
 nnoremap j gj
 nnoremap k gk

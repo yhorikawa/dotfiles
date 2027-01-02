@@ -17,7 +17,6 @@ initialize_environment_vars
 SYMLINK_PAIRS=(
 	"bash/.bashrc:.bashrc"
 	".zshenv:.zshenv"
-	".vim:.vim"
 )
 
 install() {
