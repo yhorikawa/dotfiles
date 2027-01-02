@@ -15,3 +15,18 @@ shfmt = "latest"
 "~/.local/share/zsh/completions" = {}
 "~/.local/state/vim" = {}
 "~/.local/state/zsh" = {}
+
+[bootstrap.packages]
+"brew:git" = "latest"
+"brew:mise" = "latest"
+# The prebuilt sheldon binary links against this library
+"brew:openssl@4" = "latest"
+"brew-cask:claude" = "latest"
+"brew-cask:claude-code@latest" = "latest"
+"brew-cask:font-udev-gothic" = "latest"
+"brew-cask:font-udev-gothic-nf" = "latest"
+"brew-cask:raycast" = "latest"
+"brew-cask:stablyai/orca/orca" = "latest"
+"brew-cask:tableplus" = "latest"
+"brew-cask:visual-studio-code" = "latest"
+"brew-cask:wezterm" = "latest"

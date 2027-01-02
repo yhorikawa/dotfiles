@@ -19,7 +19,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `mise.toml`: dotfilesのリンク定義と開発ツール
 - `.config/`, `.local/`: `~/.config`, `~/.local`にリンクするファイル
 - `zsh/`, `bash/`: シェル関連設定
-- `Brewfile`: Homebrewでインストールするパッケージ一覧
+- `mise.private.toml`: `private`環境のHomebrewパッケージ
 
 ### dotfilesの管理
 
@@ -53,7 +53,7 @@ make lint-all              # 全てのリント実行
 - `mise.toml`: shellcheck、shfmt、actionlint、ghalintとdotfilesの管理
 - `.config/mise/config.toml`: グローバルに使う開発ツールの管理
 - `mise.lock`, `.config/mise/mise.lock`: 実際に使うバージョン、URL、チェックサムの記録。ツールを追加・変更したら`mise lock`と`mise lock --global`をリポジトリ内で実行する
-- `Brewfile`: Homebrewパッケージの管理
+- `[bootstrap.packages]`: Homebrewパッケージの管理。共通は`mise.toml`、`private`環境用は`mise.private.toml`、PC固有のものはGit管理外の`mise.local.toml`に書く
 - `renovate.json`: GitHub Actionsとmiseのツールを更新する。miseは`mise.lock`のみ書き換わる
 
 miseのツールは`latest`で指定し、RenovateのPRで更新します。マージ前に`mise.lock`の差分でprovenanceの消失とbackendの変化がないか確認し、マージ後に`mise install`を実行します。
@@ -98,4 +98,4 @@ mise install
 
 ### パッケージ管理
 
-- **Homebrew**: macOSでのパッケージ管理
+- **Homebrew**: macOSでのパッケージ管理 (miseの`[bootstrap.packages]`で定義)
