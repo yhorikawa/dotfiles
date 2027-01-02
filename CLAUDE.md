@@ -52,7 +52,18 @@ make lint-all              # 全てのリント実行
 ### 依存関係管理
 
 - `mise.toml`: shellcheck、shfmt、actionlint、ghalintの管理
+- `.config/mise/config.toml`: グローバルに使う開発ツールの管理
+- `mise.lock`, `.config/mise/mise.lock`: 実際に使うバージョン、URL、チェックサムの記録。ツールを追加・変更したら`mise lock`と`mise lock --global`をリポジトリ内で実行する
 - `Brewfile`: Homebrewパッケージの管理
+- `renovate.json`: GitHub Actionsのみ更新する。miseのツールは対象外
+
+miseのツールは`latest`で指定し、以下の手順で手動更新します:
+
+```bash
+mise lock --bump && mise lock --global --bump
+git diff -- mise.lock .config/mise/mise.lock   # provenanceの消失とbackendの変化がないか確認
+mise install
+```
 
 ### ワークフロー
 
