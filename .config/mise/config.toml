@@ -8,7 +8,7 @@ rust.rustup_home = "~/.local/share/rustup"
 # Languages and package managers
 bun = "latest"
 go = "latest"
-node = "24"
+node = "26"
 pnpm = "latest"
 rust = "latest"
 
